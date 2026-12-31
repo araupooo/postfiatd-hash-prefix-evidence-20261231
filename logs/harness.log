@@ -1,0 +1,33 @@
+case domain-count PASS 13 hash domains
+case prefix-length PASS every prefix is 4 bytes
+case prefix-unique PASS all prefixes unique
+case prefix-txn PASS transactionID prefix TXN zero
+case prefix-snd PASS txNode prefix SND zero
+case prefix-mln PASS leafNode prefix MLN zero
+case prefix-min PASS innerNode prefix MIN zero
+case prefix-lwr PASS ledgerMaster prefix LWR zero
+case prefix-stx PASS txSign prefix STX zero
+case prefix-smt PASS txMultiSign prefix SMT zero
+case prefix-val PASS validation prefix VAL zero
+case prefix-prp PASS proposal prefix PRP zero
+case prefix-man PASS manifest prefix MAN zero
+case prefix-clm PASS paymentChannelClaim prefix CLM zero
+case prefix-crd PASS credential prefix CRD zero
+case prefix-bch PASS batch prefix BCH zero
+case prefix-zero-tail PASS every prefix ends with zero byte
+case hash-length PASS domain hash truncated to 32 bytes
+case domain-separation PASS same payload differs across domains
+case domain-deterministic PASS same domain and payload deterministic
+case payload-sensitivity PASS different payload differs in same domain
+case all-domains-distinct-hash PASS one payload gives 13 distinct hashes
+case unknown-domain-rejected PASS unknown domain rejected
+case prefix-not-payload PASS prefix changes hash vs raw payload
+case empty-payload-ok PASS empty payload hashes
+case big-endian-value PASS TXN prefix big-endian value
+case sign-vs-multisign PASS sign and multisign domains differ
+case leaf-vs-inner PASS leaf and inner node domains differ
+case claim-vs-credential PASS claim and credential domains differ
+case proposal-vs-validation PASS proposal and validation domains differ
+cases=30 passed=30 failed=0
+results_sha256=15a04e934c9b1d1b5010978c3d04efe4bea60f18aa1258b0e1f2696c6de2b778
+HARNESS OK
